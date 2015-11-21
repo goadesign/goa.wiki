@@ -1,6 +1,7 @@
 # JWT based Authentication - [jwt.io](http://jwt.io)
 
 This document describes a proposal for adding JWT support to goa. There are two parts involved in adding support to JWT:
+
 1. There needs to be a way for user code to easily generate JWT tokens given a payload and a secret.
 2. A new middleware should parse and verify JWT tokens included in the incoming request headers.
 
