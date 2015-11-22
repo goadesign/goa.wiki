@@ -2,7 +2,7 @@ This document lists the items of the goa Roadmap. The intent is to provide inspi
 
 ## Documentation
 
-A great way to start contributing would be to add to the existing documentation. There are currently three sources for documentation: the source code / [GoDoc](https://godoc.org/github.com/raphael/goa), the [website](http://goa.design) and the [goagen markdown document](https://github.com/raphael/goa/blob/master/goagen.md). The latter should be replaced with pages on the website.
+A great way to start contributing would be to add to the existing documentation. There are two sources for documentation: the source code / [GoDoc](https://godoc.org/github.com/raphael/goa) and the [website](http://goa.design).
 
 The source for the website lives in the [gh-pages branch](https://github.com/raphael/goa/tree/gh-pages) of the goa repo. The best way to contribute is to send PRs to that repo.
 
