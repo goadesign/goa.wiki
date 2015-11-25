@@ -31,3 +31,5 @@ On top of these built-in targets other code generation targets can be written by
 * Add swagger-like CollectionFormat
 * Add swagger-like support for security definitions
 * Add swagger-like support for deprecated
+* Add support for file upload
+* Add support for websockets
