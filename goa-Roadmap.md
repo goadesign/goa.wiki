@@ -10,8 +10,8 @@ The source for the website lives in the [gh-pages branch](https://github.com/rap
 
 There are a couple of other artifacts that `goagen` should be able to generate natively:
 
-* Client tool which exposes command line parameters that are specific to the service API.
-* Client Go package which makes it possible to call the service API using data structures that are specific to it. The tool would probably be implemented on top.
+* ~~Client tool which exposes command line parameters that are specific to the service API.~~
+* ~~Client Go package which makes it possible to call the service API using data structures that are specific to it. The tool would probably be implemented on top.~~
 * Service integration tests which call each API actions using randomly generated values with the proper data types.
 
 On top of these built-in targets other code generation targets can be written by leveraging the [`goagen gen` command](https://godoc.org/github.com/raphael/goa/goagen/gen_gen). There should be a central repository for 3rd party generators.
