@@ -104,7 +104,7 @@ The default implementation of the goa mux uses an instance of [httprouter](https
 ```go
        service.SelectVersion(goa.CombineSelectVersionFunc(
               goa.HeaderSelectVersionFunc("X-API-Version"),
-              goa.QuerySelectVersionFunc("api_version"),
+              goa.QuerySelectVersionFunc("api_version"))
        )
 ```
 looks for the version in the `X-API-Version` header and - if not found - in the `api_version` querystring.
