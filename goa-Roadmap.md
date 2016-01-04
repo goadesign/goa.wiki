@@ -2,18 +2,6 @@
 
 Here is the list of items that should be implemented before the release of goa v1 (on top of fixing all known bugs).
 
-### Versioning Support
-
-A single goa service should be able to serve multiple versions of the same API. It should also be possible to declare a version as being the "default" version if no version information is carried in the incoming request. This makes it possible to version APIs when the need comes up (the "default" version becomes the oldest supported version, clients must opt-in into the newer versions).
-
-The work for supporting versioning is underway in the `versioning_support` branch. The current design is:
-
-* Versions are described in the DSL using the `Version` function. This function accepts the same DSL as the `API` function making it possible to version the global API properties and responses. The Version DSL also makes it possible to declare a default version (optional).
-* The (existing) `Version` function part of the resources DSL must refer to one of the versions defined via the top-level `Version` function.
-* The goa package makes it possible to register version specific routers (e.g. `NewRouter(version string)`). The routers  expose the `NewController` method instead of the `Service` interface.
-* The Service interface expose a new "SetVersionGetter" method that accepts an instance of an interface that exposes a single method (e.g. `GetVersion(req *http.Request) string`). This interface method produces a version string from a given request. The default implementation of the `VersionGetter` interface looks for the version in the `X-API-Version` header and `api_version` querystring value.
-* The `gen_app` generator is updated to produce code that registers a router per version on startup. New code also invokes the service version getter upon receiving a request and dispatches the request to the appropriate router. This additional code is only generated if there are versions defined in the API DSL. 
-
 ### Pluggable Logger
 
 It should be possible to plug an existing logger into goa. "Battery included" model.
