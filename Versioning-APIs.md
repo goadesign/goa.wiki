@@ -100,11 +100,14 @@ The generated code takes advantage of the goa [ServeMux](https://godoc.org/githu
         // ...
 	mux.Handle("POST", "/cellar/accounts", ctrl.HandleFunc("Create", h))
 ```
-The default implementation of the goa mux uses an instance of [httprouter](https://github.com/julienschimdt/httprouter).Router for each version. It uses a [SelectVersionFunc](https://godoc.org/github.com/raphael/goa#SelectVersionFunc) for computing the API version targeted by each request. The default implementation looks for the version in the `X-API-Version` header and - if not found - in the `api_version` querystring value. Custom implementations of the function can be provided to the [SelectVersion](https://godoc.org/github.com/raphael/goa#SelectVersion) to use different strategies. The goa package includes a `PathSelectVersionFunc` function that can create a `SelectVersionFunc` which looks for the version in the request path, using this implementation instead o the default looks like this:
+The default implementation of the goa mux uses an instance of [httprouter](https://github.com/julienschimdt/httprouter).Router for each version. It uses a [SelectVersionFunc](https://godoc.org/github.com/raphael/goa#SelectVersionFunc) for computing the API version targeted by each request. The default implementation looks for the version as path prefix. Custom implementations of the function can be provided to the [SelectVersion](https://godoc.org/github.com/raphael/goa#SelectVersion) to use different strategies. The goa package includes several `SelectVersionFunc` factories that make it possible to look for the version in the request path, headers or querystring. Multiple `SelectVersionFunc` can also be combined using the `CombineSelectVersionFunc` function so for example:
 ```go
-       service.SelectVersion(goa.PathSelectVersionFunc("/api/:version"))
+       service.SelectVersion(goa.CombineSelectVersionFunc(
+              goa.HeaderSelectVersionFunc("X-API-Version"),
+              goa.QuerySelectVersionFunc("api_version"),
+       )
 ```
-where the argument of `PathSelectVersionFunc` is a path pattern that should capture the version.
+looks for the version in the `X-API-Version` header and - if not found - in the `api_version` querystring.
 
 ## Other Generators
 
