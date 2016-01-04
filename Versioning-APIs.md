@@ -1,10 +1,10 @@
 > **NOTE**: This document describes work in progress in the `versioning_support` branch. This does not work yet!
 
 TBD:
-[] Make it possible to version user types / media types
-[] Handle versions in the client generator
-[] Handle versions in the JSON schema generator
-[] Handle versions in the JavaScript generator
+- [ ] Make it possible to version user types / media types
+- [ ] Handle versions in the client generator
+- [ ] Handle versions in the JSON schema generator
+- [ ] Handle versions in the JavaScript generator
 
 # Versioning APIs in goa
 
