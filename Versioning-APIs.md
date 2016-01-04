@@ -1,3 +1,11 @@
+> **NOTE**: This document describes work in progress in the `versioning_support` branch. This does not work yet!
+
+TBD:
+[] Make it possible to version user types / media types
+[] Handle versions in the client generator
+[] Handle versions in the JSON schema generator
+[] Handle versions in the JavaScript generator
+
 # Versioning APIs in goa
 
 A single goa service can serve multiple versions of an API. Each version defines global properties (API name, title, description etc.) and resources it exposes. The controllers corresponding to the versioned resources are generated in different packages. This makes it possible to keep consistent resource names while providing multiple implementations for their actions.
