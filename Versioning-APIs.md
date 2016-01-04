@@ -43,7 +43,7 @@ Version("2.0", func() {
 		})
 	})
 ```
-Note that only the fields that differ from those defined in the `API` DSL need to be declared. So if for example the scheme use to access the API is the same across all version it is sufficient to only define it in the `API` DSL.
+Note that only the fields that differ from those defined in the `API` DSL need to be declared. So if for example the scheme used to access the API is the same across all version it is sufficient to only define it in the `API` DSL.
 
 Once the API versions are defined each resource definition may specify one or more versions that support it using the `APIVersion` function:
 ```go
