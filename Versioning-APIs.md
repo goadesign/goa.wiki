@@ -12,12 +12,12 @@ Version("2.0", func() {
 	Title("This is the winecellar API 2.0") // Version title used in documentation
 	Description("description")              // Version description used in documentation
 	TermsOfService("terms")                 // Each version can define its own terms
-	Contact(func() {			// and contact information
+	Contact(func() {                        // and contact information
 		Name("contact name")
 		Email("contact email")
 		URL("contact URL")
 	})
-	License(func() {			// Different versions may use different licenses
+	License(func() {                        // Different versions may use different licenses
 		Name("license name")
 		URL("license URL")
 	})
