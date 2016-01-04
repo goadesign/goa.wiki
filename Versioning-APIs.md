@@ -8,40 +8,40 @@ Note that versioning an API is entirely optional and that it can be done "after 
 
 The `Version` DSL function allows declaring an API version. Its syntax is identical to the `API` function with the exception that the string passed as first argument is the version number - not the API name. Here is an example of a version definition:
 ```go
-// 	Version("2.0", func() {
-// 		Title("This is the winecellar API 2.0") // Version title used in documentation
-// 		Description("description")              // Version description used in documentation
-//		TermsOfService("terms")                 // Each version can define its own terms
-//		Contact(func() {			// and contact information
-//			Name("contact name")
-//			Email("contact email")
-//			URL("contact URL")
-//		})
-//		License(func() {			// Different versions may use different licenses
-//			Name("license name")
-//			URL("license URL")
-//		})
-//	 	Docs(func() {                           // Version documentation
-//			Description("doc description")
-//			URL("doc URL")
-//		})
-//		Host("goa.design")                      // Version hostname
-//		Scheme("http")                          // Supported HTTP methods
-// 		BasePath("/base/:param")                // Common base path to all API actions for this version
-// 		BaseParams(func() {                     // Common parameters to all API actions for this version
-// 			Param("param")
-// 		})
-// 		ResponseTemplate("static", func() {     // Response template for use by actions
-// 			Description("description")
-// 			Status(404)
-// 			MediaType("application/json")
-// 		})
-// 		Trait("Authenticated", func() {         // Traits define DSL that can be run anywhere
-// 			Headers(func() {
-// 				Header("header")
-// 				Required("header")
-// 			})
-// 		})
+Version("2.0", func() {
+	Title("This is the winecellar API 2.0") // Version title used in documentation
+	Description("description")              // Version description used in documentation
+	TermsOfService("terms")                 // Each version can define its own terms
+	Contact(func() {			// and contact information
+		Name("contact name")
+		Email("contact email")
+		URL("contact URL")
+	})
+	License(func() {			// Different versions may use different licenses
+		Name("license name")
+		URL("license URL")
+	})
+ 	Docs(func() {                           // Version documentation
+		Description("doc description")
+		URL("doc URL")
+	})
+	Host("goa.design")                      // Version hostname
+	Scheme("http")                          // Supported HTTP methods
+	BasePath("/base/:param")                // Common base path to all API actions for this version
+	BaseParams(func() {                     // Common parameters to all API actions for this version
+		Param("param")
+	})
+	ResponseTemplate("static", func() {     // Response template for use by actions
+		Description("description")
+		Status(404)
+		MediaType("application/json")
+	})
+	Trait("Authenticated", func() {         // Traits define DSL that can be run anywhere
+		Headers(func() {
+			Header("header")
+			Required("header")
+		})
+	})
 ```
 Note that only fields that differ from the fields define in the `API` DSL need to be explicitly defined. So if for example the scheme use to access the API is the same across all version it is sufficient to only define it in the `API` DSL.
 
