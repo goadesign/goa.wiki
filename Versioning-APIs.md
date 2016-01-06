@@ -1,5 +1,5 @@
 TBD:
-- [ ] Make it possible to version user types / media types
+- [x] Make it possible to version user types / media types
 - [ ] Handle versions in the client generator
 - [ ] Handle versions in the JSON schema generator
 - [ ] Handle versions in the JavaScript generator
