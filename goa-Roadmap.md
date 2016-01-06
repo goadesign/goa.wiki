@@ -55,3 +55,4 @@ On top of these built-in targets other code generation targets can be written by
 * Add swagger-like support for deprecated
 * Add support for file upload
 * Add support for websockets
+* Add support for server sent events (SSE)
