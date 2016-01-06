@@ -8,13 +8,13 @@ TBD:
 
 A single goa service can serve multiple versions of an API. Each version defines global properties (API name, title, description etc.) and resources it exposes. The controllers corresponding to the versioned resources are generated in different packages. This makes it possible to keep consistent resource names while providing multiple implementations for their actions.
 
-Note that versioning an API is entirely optional and that it can be done "after the fact" once the need for v2 comes up. It is however good practice to version APIs from the get go so that clients always have to specify the version they target explicitly.
+Note that versioning an API is entirely optional and that it can be done "after the fact" once the need for v2 comes up. It is however good practice to version APIs from the get go so that clients always specify the version they target explicitly.
 
 ## Design
 
 The `Version` DSL function allows declaring an API version. Its syntax is identical to the `API` function with the exception that the string passed as first argument is the version number - not the API name. Here is an example of a version definition:
 ```go
-Version("2.0", func() {
+var _ = Version("2.0", func() {
 	Title("This is the winecellar API 2.0") // Version title used in documentation
 	Description("description")              // Version description used in documentation
 	TermsOfService("terms")                 // Each version can define its own terms
@@ -61,6 +61,29 @@ Resource("bottle", func() {
         // ...
 })
 ```
+
+Types and media types may also use the `APIVersion` function:
+```go
+var CreateBottlePayload = Type("bottle_payload", func() {
+        Description("Type used to create bottles")
+        APIVersion("1.0")
+        Attribute("name")
+        // ...
+}
+
+var BottleMedia = MediaType("application/vnd.goa.cellar.bottle+json", func() {
+        Description("The show bottle media type")
+        APIVersion("1.0")
+        // ...
+}
+```
+
+### Unversioned vs. Versioned Definitions
+
+Resource, type and media type definitions that use `APIVersion` are *versioned*, those that do not are *unversioned*. The rules for a definition using another (for example a resource using a media type as its base media type, a type using another to define an attribute or a resource specifying a parent resource) are as follows:
+* Versioned definitions may use other versioned definitions that support the exact same set of versions.
+* Versioned definitions may use unversioned definitions.
+* Unversioned definitions may only use other unversioned definitions.
 
 ## Runtime
 
