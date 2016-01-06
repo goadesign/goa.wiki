@@ -47,7 +47,6 @@ On top of these built-in targets other code generation targets can be written by
 
 * Configuration: goa currently does nothing to help with configuring the service. Should it stay that way or should there be some built-in functionality to help with that? (a la [beego](https://github.com/astaxie/beego/tree/master/config))
 * Add examples to generated swagger. The examples would contain random data but the same random data for a given design each time the swagger is generated.
-* Versioning: add API versioning support to the DSL and runtime.
 * Encoding handlers (produces, consumes): make it possible to consume and potentially produce different encodings (only JSON is supported at this time). This could be done in the DSL using the `consumes` and `produces` fields defined by swagger.
 * Parameterize traits: make it possible for traits to accept parameters.
 * Add swagger-like CollectionFormat
