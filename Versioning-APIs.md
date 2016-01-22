@@ -90,8 +90,6 @@ Resource, type and media type definitions that use `APIVersion` are *versioned*,
 `goagen app` generates one package under the target package (`app` by default) for each version. So if for example an API defines both a "1.0" and "2.0" versions and the default `app` package is used the generated file layout looks like this:
 ```
 ├── app
-│   ├── media_types.go
-│   ├── user_types.go
 │   ├── 1.0
 │   │   ├── contexts.go
 │   │   ├── controllers.go
@@ -100,8 +98,8 @@ Resource, type and media type definitions that use `APIVersion` are *versioned*,
 │   │   └── user_types.go
 │   └── 2.0
 │       ├── contexts.go
-│   │   ├── controllers.go
-│   │   ├── hrefs.go
+│       ├── controllers.go
+│       ├── hrefs.go
 │       ├── media_types.go
 │       └── user_types.go
 ```
