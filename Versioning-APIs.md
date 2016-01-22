@@ -95,11 +95,15 @@ Resource, type and media type definitions that use `APIVersion` are *versioned*,
 │   ├── 1.0
 │   │   ├── contexts.go
 │   │   ├── controllers.go
-│   │   └── hrefs.go
+│   │   ├── hrefs.go
+│   │   ├── media_types.go
+│   │   └── user_types.go
 │   └── 2.0
 │       ├── contexts.go
-│       ├── controllers.go
-│       └── hrefs.go
+│   │   ├── controllers.go
+│   │   ├── hrefs.go
+│       ├── media_types.go
+│       └── user_types.go
 ```
 It is possible to mix unversioned and versioned resources. An unversion resource is a resource whose definition does not use `APIVersion`. In this case the corresponding files (`contexts.go`, `controllers.go` and `hrefs.go`) get generated directly under the target package:
 ```
